@@ -1,0 +1,33 @@
+name: Publish verified Luma Glass v1.0
+on:
+  push:
+    branches: [publish-luma-1-0-123b483]
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'watanabe9714-ux/luma-glass' && github.event.created
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Verify existing release files
+        run: |
+          set -eu
+          for f in Luma-1.0.apk SHA256SUMS; do
+            curl -fsSL "https://raw.githubusercontent.com/watanabe9714-ux/luma-glass/123b483b9bd48df9ecf3353d2f348aff3161891e/releases/$f" -o "$f"
+          done
+          echo '5654bf405e4e922bfb2996550a89338b6bd0ff9f96abe16205cd8fd005ad3c37  Luma-1.0.apk' | cmp - SHA256SUMS
+          sha256sum -c SHA256SUMS
+          cat > notes.md <<'EOF'
+          Лёгкий главный экран для Android TV 8.0 и новее. Стрелки перемещают фокус, OK запускает приложение, долгое нажатие OK меняет избранное. Без рекламы и сетевых разрешений.
+          
+          Скачайте **Luma-1.0.apk** из Assets и откройте системным установщиком. Не отключайте штатный лаунчер. Некоторые прошивки Google TV не позволяют сменить HOME. В таком случае запускайте Luma Glass как приложение.
+          
+          Проверено на эмуляторе обычного Android 17. На реальном телевизоре и в эмуляторе Android TV не проверялось.
+          
+          SHA-256: `5654bf405e4e922bfb2996550a89338b6bd0ff9f96abe16205cd8fd005ad3c37`
+          EOF
+      - name: Publish v1.0
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create v1.0 Luma-1.0.apk SHA256SUMS --repo watanabe9714-ux/luma-glass --target 123b483b9bd48df9ecf3353d2f348aff3161891e --title 'Luma Glass 1.0' --notes-file notes.md

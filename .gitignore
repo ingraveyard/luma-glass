@@ -13,7 +13,13 @@ local.properties
 *.apk
 !releases/Luma-1.0.apk
 !releases/Luma-1.1.apk
+!releases/Luma-1.2.apk
 .env*
 *.log
 *.avd/
 signing.properties
+
+/test/
+/signature.txt
+/badging.txt
+/manifest.txt

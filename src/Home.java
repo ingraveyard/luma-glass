@@ -17,6 +17,12 @@ public class Home extends Activity {
     TextView all, stars, settings, hero;
     ScrollView scroll;
     SharedPreferences prefs;
+    FrameLayout mascot;
+    static final String SHOW_MASCOT = "show_luma_portrait";
+
+    void showMascot(boolean visible){
+        mascot.setVisibility(visible ? View.VISIBLE : View.GONE);
+    }
     boolean onlyStars, home;
     String last;
     int dp(int n){return Math.round(unit*n);}
@@ -78,8 +84,15 @@ public class Home extends Activity {
     }
     void note(String s){Toast.makeText(this,s,Toast.LENGTH_SHORT).show();}
     void options(){
+        boolean shown=mascot.getVisibility()==View.VISIBLE;
         new AlertDialog.Builder(this).setTitle("Настройки Luma Glass")
-          .setItems(new String[]{"Настройки устройства","Главный экран Android","Как изменить избранное"},(d,i)->{
+          .setItems(new String[]{"Настройки устройства","Главный экран Android","Как изменить избранное",
+                shown?"Скрыть маскота Luma":"Показать маскота Luma"},(d,i)->{
+              if(i==3){
+                  prefs.edit().putBoolean(SHOW_MASCOT,!shown).apply();
+                  showMascot(!shown);
+                  return;
+              }
               if(i==2)note("Удерживайте OK на плитке приложения");
               else open(i==0?Settings.ACTION_SETTINGS:Settings.ACTION_HOME_SETTINGS);
           }).show();
@@ -149,16 +162,43 @@ public class Home extends Activity {
         settings.setTextSize(0,dp(23));
         root.addView(head,-1,dp(65));
 
+        LinearLayout header=row(false);
+        LinearLayout heading=row(true);
+        header.addView(heading,new LinearLayout.LayoutParams(0,dp(120),1));
         TextView brand=label("L U M A    /    G L A S S",12);
         brand.setTextColor(0xffcbbafa);
         brand.setGravity(Gravity.BOTTOM|Gravity.START);
         brand.setPadding(dp(9),0,0,0);
-        root.addView(brand,-1,dp(58));
+        heading.addView(brand,-1,dp(58));
         hero=label("Приложения",37);
         hero.setGravity(Gravity.CENTER_VERTICAL|Gravity.START);
         hero.setPadding(dp(7),0,0,0);
         hero.setTypeface(Typeface.create("sans-serif-light",0));
-        root.addView(hero,-1,dp(62));
+        heading.addView(hero,-1,dp(62));
+
+        // Keep the portrait outside the focus order and the scrolling app grid.
+        mascot=new FrameLayout(this);
+        mascot.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
+        GradientDrawable frame=new GradientDrawable(GradientDrawable.Orientation.TL_BR,
+                new int[]{0x65c9b3ff,0x55262c70});
+        frame.setCornerRadius(dp(25));
+        frame.setStroke(Math.max(1,dp(1)),0x99eee5ff);
+        mascot.setBackground(frame);
+        ImageView portrait=new ImageView(this);
+        portrait.setImageResource(R.drawable.luma_portrait);
+        portrait.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        portrait.setOutlineProvider(new ViewOutlineProvider(){
+            public void getOutline(View v,Outline outline){
+                outline.setRoundRect(0,0,v.getWidth(),v.getHeight(),dp(21));
+            }
+        });
+        portrait.setClipToOutline(true);
+        mascot.addView(portrait,new FrameLayout.LayoutParams(dp(72),dp(72),Gravity.CENTER));
+        LinearLayout.LayoutParams badge=new LinearLayout.LayoutParams(dp(80),dp(80));
+        badge.setMargins(dp(16),dp(10),dp(14),0);
+        header.addView(mascot,badge);
+        showMascot(prefs.getBoolean(SHOW_MASCOT,true));
+        root.addView(header,-1,dp(120));
         scroll=new ScrollView(this);
         scroll.setVerticalScrollBarEnabled(false);
         scroll.setFocusable(false);

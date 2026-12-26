@@ -1,0 +1,37 @@
+name: Publish verified Luma Glass v1.1
+on:
+  push:
+    branches: [publish-luma-1-1-d485744]
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'watanabe9714-ux/luma-glass' && github.event.created
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Verify existing release files
+        run: |
+          set -eu
+          for f in Luma-1.1.apk SHA256SUMS; do
+            curl --retry 3 -fsSL "https://raw.githubusercontent.com/watanabe9714-ux/luma-glass/d485744b7106339bcd15a60f75620a899697b251/releases/$f" -o "$f"
+          done
+          echo '5cf147dc406e269bb41930b33454dd7e76d32431ebdfddaa935c9eaf86a6490a  Luma-1.1.apk' | cmp - SHA256SUMS
+          sha256sum -c SHA256SUMS
+          cat > notes.md <<'EOF'
+          ## v1.1 · Обновлённый главный экран
+          
+          - Крупное название выбранного приложения, часы с датой и компактная верхняя панель.
+          - Два ряда по пять плиток на экране 16:9. Светлая рамка выделяет фокус. Стрелка вверх из первого ряда возвращает к текущей вкладке.
+          - Исправлен запуск ТВ-активности по имени пакета. Избранное хранится локально, долгое OK добавляет или убирает звезду.
+          
+          Скачайте **Luma-1.1.apk** и установите поверх 1.0 без удаления. Android TV 8+, прежняя подпись. [Установка с iPhone через atvTools](https://github.com/watanabe9714-ux/luma-glass/blob/main/README.md).
+          
+          Проверено на обычном эмуляторе Android 17. Реальный ТВ, TCL и подключение с iPhone не проверены. Некоторые прошивки запрещают сторонний HOME. Не отключайте штатный лаунчер и защиту.
+          
+          SHA-256 `5cf147dc406e269bb41930b33454dd7e76d32431ebdfddaa935c9eaf86a6490a`
+          EOF
+      - name: Publish v1.1
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create v1.1 Luma-1.1.apk SHA256SUMS --repo watanabe9714-ux/luma-glass --target d485744b7106339bcd15a60f75620a899697b251 --title 'Luma Glass 1.1' --notes-file notes.md

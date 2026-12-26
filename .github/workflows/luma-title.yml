@@ -1,0 +1,45 @@
+name: Label Luma Glass 1.0 Beta
+on:
+  push:
+    branches: [metadata/luma-1-0-beta-title]
+permissions:
+  contents: write
+jobs:
+  title:
+    if: github.repository == 'watanabe9714-ux/luma-glass' && github.event.created
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check tags and assets, update name only, verify public title
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          api=repos/watanabe9714-ux/luma-glass
+          url=https://github.com/watanabe9714-ux/luma-glass/releases
+          check() {
+            test "$(gh api "$api" --jq .visibility)" = public
+            test "$(gh api "$api/releases/latest" --jq .tag_name)" = v1.1
+            test "$(gh api "$api/git/ref/tags/v1.0" --jq .object.sha)" = 123b483b9bd48df9ecf3353d2f348aff3161891e
+            test "$(gh api "$api/git/ref/tags/v1.1" --jq .object.sha)" = d485744b7106339bcd15a60f75620a899697b251
+            gh api "$api/releases/tags/v1.0" > "$1"
+            jq -e '.tag_name=="v1.0" and ([.assets[].name]|sort)==["Luma-1.0.apk","SHA256SUMS"]' "$1"
+            jq -S '{id,tag_name,target_commitish,draft,prerelease,body,published_at,assets:[.assets[]|{id,name,size,digest,updated_at}]}' "$1" > "$1.check"
+          }
+          check before
+          jq -r .name before
+          jq -e '.name=="Luma Glass 1.0" or .name=="Luma Glass 1.0 Beta"' before
+          if [ "$(jq -r .name before)" = "Luma Glass 1.0" ]; then
+            gh api --method PATCH "$api/releases/$(jq -r .id before)" -f name='Luma Glass 1.0 Beta' --jq .name
+          fi
+          check after
+          cmp before.check after.check
+          jq -e '.name=="Luma Glass 1.0 Beta"' after
+          curl -fsSL "$url/download/v1.0/Luma-1.0.apk" -o Luma-1.0.apk
+          echo '5654bf405e4e922bfb2996550a89338b6bd0ff9f96abe16205cd8fd005ad3c37  Luma-1.0.apk' | sha256sum -c -
+          for i in 1 2 3 4 5; do
+            curl -fsSL "$url/tag/v1.0?verify=$GITHUB_RUN_ID-$i" -o public.html
+            if grep -F 'Luma Glass 1.0 Beta' public.html | grep -E '<title>|<h1|<h2'; then exit 0; fi
+            sleep 4
+          done
+          exit 1

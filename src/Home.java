@@ -14,7 +14,8 @@ import java.util.*;
 public class Home extends Activity {
     float unit;
     LinearLayout list;
-    TextView all, stars, settings;
+    TextView all, stars, settings, hero;
+    ScrollView scroll;
     SharedPreferences prefs;
     boolean onlyStars, home;
     String last;
@@ -38,12 +39,11 @@ public class Home extends Activity {
     void glass(View t,boolean active){
         boolean focus=t.hasFocus();
         GradientDrawable d=new GradientDrawable(GradientDrawable.Orientation.TL_BR,
-            focus?new int[]{0xfffaffff,0xffc3e3ff}:active?new int[]{0x7069cbff,0x505c60fa}:new int[]{0x40ffffff,0x14c3d3ff});
+            focus?new int[]{0xa98d73ff,0x803277a9}:active?new int[]{0x776f51d4,0x594c498f}:new int[]{0x38ffffff,0x158d9ae7});
         d.setCornerRadius(dp(19));
-        d.setStroke(Math.max(1,dp(focus?3:1)),focus?0xffffffff:0x50ffffff);
+        d.setStroke(Math.max(1,dp(focus?3:1)),focus?0xffffffff:0x48d5ddff);
         t.setBackground(d);
-        if(t instanceof TextView)((TextView)t).setTextColor(focus?0xff111633:Color.WHITE);
-        else ((TextView)((LinearLayout)t).getChildAt(1)).setTextColor(focus?0xff111633:Color.WHITE);
+        t.setDefaultFocusHighlightEnabled(false);
         float scale=focus?1.045f:1;
         t.animate().scaleX(scale).scaleY(scale).setDuration(105).start();
     }
@@ -51,7 +51,10 @@ public class Home extends Activity {
         t.setFocusable(true);
         t.setOnFocusChangeListener((v,f)->{
             glass(v,v==(onlyStars?stars:all));
-            if(f)last=(String)v.getTag();
+            if(f){
+                last=(String)v.getTag();
+                hero.setText(last==null? (v==settings?"Настройки":v==stars?"Избранное":"Приложения"):v.getContentDescription());
+            }
         });
         glass(t,false);
     }
@@ -59,7 +62,12 @@ public class Home extends Activity {
         TextView t=label(title,16);
         wire(t);
         t.setOnClickListener(v->action.run());
-        LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(dp(width),dp(44));
+        t.setOnKeyListener((v,k,e)->{
+            if(k!=KeyEvent.KEYCODE_DPAD_DOWN||list.getChildCount()==0||!(list.getChildAt(0) instanceof LinearLayout))return false;
+            if(e.getAction()==KeyEvent.ACTION_DOWN)((LinearLayout)list.getChildAt(0)).getChildAt(0).requestFocus();
+            return true;
+        });
+        LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(dp(width),dp(40));
         p.rightMargin=dp(14);
         bar.addView(t,p);
         return t;
@@ -83,55 +91,84 @@ public class Home extends Activity {
         measureScreen();
         LinearLayout root=row(true);
         root.setGravity(Gravity.TOP);
-        root.setPadding(dp(48),dp(25),dp(48),dp(18));
+        root.setPadding(dp(46),dp(26),dp(46),dp(20));
         root.setBackground(new Drawable(){
             Paint p=new Paint(Paint.DITHER_FLAG);
-            public void draw(Canvas c){
-                int w=getBounds().width(),h=getBounds().height();
-                c.drawColor(0xff080c21);
-                glow(c,.20f*w,.40f*h,.56f*w,0xff562e97);
-                glow(c,.86f*w,.78f*h,.55f*w,0xff184b95);
-                glow(c,.68f*w,1.25f*h,.47f*w,0xff227baa);
+            final Path ribbon=new Path();
+            Shader sky, silk, mist;
+            protected void onBoundsChange(Rect rect){
+                int w=rect.width(),h=rect.height();
+                if(w==0||h==0)return;
+                sky=new LinearGradient(0,0,w,h,new int[]{0xff110d28,0xff211445,0xff0c102b},null,Shader.TileMode.CLAMP);
+                mist=new RadialGradient(.72f*w,.32f*h,.53f*w,0xff623bb1,0x00613cb4,Shader.TileMode.CLAMP);
+                silk=new LinearGradient(0,0,w,0,new int[]{0x1856439b,0x544481ef,0x8ab187ff,0x2d876aff},null,Shader.TileMode.CLAMP);
+                ribbon.reset();
+                ribbon.moveTo(0,h*.28f);
+                ribbon.cubicTo(.42f*w,.92f*h,.68f*w,.04f*h,w,.24f*h);
+                ribbon.lineTo(w,h*.53f);
+                ribbon.cubicTo(w*.64f,-.18f*h,w*.43f,1.04f*h,0,h*.33f);
+                ribbon.close();
+                p.setAntiAlias(true);
             }
-            void glow(Canvas c,float x,float y,float r,int color){
-                p.setShader(new RadialGradient(x,y,r,color,color&0xffffff,Shader.TileMode.CLAMP));
-                c.drawCircle(x,y,r,p);
+            public void draw(Canvas c){
+                p.setShader(sky); c.drawPaint(p);
+                p.setShader(mist); c.drawPaint(p);
+                p.setShader(silk); c.drawPath(ribbon,p);
             }
             public int getOpacity(){return PixelFormat.OPAQUE;}
             public void setAlpha(int a){}
             public void setColorFilter(ColorFilter f){}
         });
         LinearLayout head=row(false);
-        ImageView mark=new ImageView(this);
-        mark.setImageResource(R.drawable.mark);
-        mark.setClipToOutline(true);
-        mark.setOutlineProvider(new ViewOutlineProvider(){
-            public void getOutline(View v,Outline o){o.setOval(0,0,v.getWidth(),v.getHeight());}
-        });
-        head.addView(mark,dp(46),dp(46));
-        TextView name=label("  Luma Glass",26);
-        name.setGravity(Gravity.START|Gravity.CENTER_VERTICAL);
-        head.addView(name,new LinearLayout.LayoutParams(0,-2,1));
         TextClock clock=new TextClock(this);
-        clock.setTextSize(0,dp(30));
+        clock.setFormat12Hour("HH:mm");
+        clock.setFormat24Hour("HH:mm");
+        clock.setTextSize(0,dp(46));
+        clock.setTypeface(Typeface.create("sans-serif-light",0));
         clock.setTextColor(Color.WHITE);
         head.addView(clock);
-        root.addView(head,-1,dp(60));
-        LinearLayout bar=row(false);
-        all=tab(bar,"Приложения",158,()->{onlyStars=false;refresh(true);});
-        stars=tab(bar,"★   Избранное",170,()->{onlyStars=true;refresh(true);});
-        bar.addView(new View(this),new LinearLayout.LayoutParams(0,1,1));
-        settings=tab(bar,"⚙   Настройки",162,this::options);
-        root.addView(bar,-1,dp(82));
-        ScrollView scroll=new ScrollView(this);
+        TextView date=new TextView(this){
+            final Runnable tick=new Runnable(){
+                public void run(){
+                    long now=System.currentTimeMillis();
+                    setText(new java.text.SimpleDateFormat("EEEE\nd MMMM",new Locale("ru")).format(new Date(now)));
+                    postDelayed(this,60100-now%60000);
+                }
+            };
+            protected void onAttachedToWindow(){super.onAttachedToWindow();tick.run();}
+            protected void onDetachedFromWindow(){removeCallbacks(tick);super.onDetachedFromWindow();}
+        };
+        date.setTextColor(0xffddd5f8);
+        date.setTextSize(0,dp(14));
+        date.setPadding(dp(18),0,0,0);
+        head.addView(date,new LinearLayout.LayoutParams(0,-2,1));
+        all=tab(head,"Приложения",145,()->{onlyStars=false;refresh(true);});
+        stars=tab(head,"★  Избранное",150,()->{onlyStars=true;refresh(true);});
+        settings=tab(head,"⚙",48,this::options);
+        settings.setContentDescription("Настройки");
+        settings.setTextSize(0,dp(23));
+        root.addView(head,-1,dp(65));
+
+        TextView brand=label("L U M A    /    G L A S S",12);
+        brand.setTextColor(0xffcbbafa);
+        brand.setGravity(Gravity.BOTTOM|Gravity.START);
+        brand.setPadding(dp(9),0,0,0);
+        root.addView(brand,-1,dp(58));
+        hero=label("Приложения",37);
+        hero.setGravity(Gravity.CENTER_VERTICAL|Gravity.START);
+        hero.setPadding(dp(7),0,0,0);
+        hero.setTypeface(Typeface.create("sans-serif-light",0));
+        root.addView(hero,-1,dp(62));
+        scroll=new ScrollView(this);
         scroll.setVerticalScrollBarEnabled(false);
+        scroll.setFocusable(false);
         list=row(true);
         list.setGravity(Gravity.TOP);
         scroll.addView(list);
         root.addView(scroll,new LinearLayout.LayoutParams(-1,0,1));
-        TextView hint=label("Стрелки   Перемещение       •       OK   Открыть       •       Удерживать OK   ★       •       Назад   К меню",14);
+        TextView hint=label("OK   Открыть          ·          Долгое OK   Избранное          ·          Назад   Меню",14);
         hint.setTextColor(0xffd0dbf5);
-        root.addView(hint,-1,dp(39));
+        root.addView(hint,-1,dp(32));
         setContentView(root);
         if(Build.VERSION.SDK_INT>=33)getOnBackInvokedDispatcher().registerOnBackInvokedCallback(0,this::back);
     }
@@ -150,7 +187,7 @@ public class Home extends Activity {
     protected void onResume(){
         super.onResume();
         getWindow().getDecorView().setSystemUiVisibility(5894);
-        refresh(getCurrentFocus()==null||last!=null);
+        refresh(getCurrentFocus()==null||last!=null||list.getChildCount()==0);
     }
     public void onBackPressed(){back();}
     void back(){
@@ -162,6 +199,7 @@ public class Home extends Activity {
     void refresh(boolean select){
         String wanted=last;
         list.removeAllViews();
+        if(wanted==null)scroll.scrollTo(0,0);
         glass(all,!onlyStars);
         glass(stars,onlyStars);
         PackageManager pm=getPackageManager();
@@ -180,18 +218,25 @@ public class Home extends Activity {
             if(onlyStars&&!star)continue;
             if(n++%5==0){
                 line=row(false);
-                list.addView(line,-1,dp(149));
+                list.addView(line,-1,dp(133));
             }
             LinearLayout tile=row(true);
             tile.setGravity(Gravity.CENTER);
             tile.setTag(key);
             ImageView icon=new ImageView(this);
             icon.setImageDrawable(r.loadIcon(pm));
-            tile.addView(icon,dp(68),dp(68));
-            TextView title=label((star?"★  ":"")+r.loadLabel(pm),16);
+            tile.addView(icon,dp(58),dp(58));
+            String name=r.loadLabel(pm).toString();
+            tile.setContentDescription(name);
+            TextView title=label((star?"★  ":"")+name,16);
             title.setPadding(dp(6),dp(6),dp(6),0);
             tile.addView(title,-1,dp(34));
             wire(tile);
+            if(n<=5)tile.setOnKeyListener((v,k,e)->{
+                if(k!=KeyEvent.KEYCODE_DPAD_UP)return false;
+                if(e.getAction()==KeyEvent.ACTION_DOWN)(onlyStars?stars:all).requestFocus();
+                return true;
+            });
             tile.setOnClickListener(v->{
                 try{startActivity(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LEANBACK_LAUNCHER).setComponent(cn).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED));}
                 catch(RuntimeException e){note("Не удалось открыть приложение");refresh(true);}
@@ -202,7 +247,7 @@ public class Home extends Activity {
                 list.post(()->refresh(true));
                 return true;
             });
-            LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(dp(155),dp(130));
+            LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(dp(155),dp(114));
             p.leftMargin=p.rightMargin=dp(8);
             line.addView(tile,p);
             if(first==null)first=tile;
@@ -212,6 +257,12 @@ public class Home extends Activity {
             list.addView(label(onlyStars?"Удерживайте OK на приложении, чтобы добавить его сюда":"ТВ-приложений пока нет",21),-1,dp(160));
             first=onlyStars?stars:all;
         }
-        if(select)(match==null?first:match).requestFocus();
+        if(select){
+            View target=match==null?first:match;
+            target.requestFocus();
+            if(!target.hasFocus())target.requestFocusFromTouch();
+            if(target==stars||target==all)hero.setText(onlyStars?"Избранное":"Приложения");
+            else hero.setText(target.getContentDescription());
+        }
     }
 }

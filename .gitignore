@@ -12,6 +12,7 @@ local.properties
 *.idsig
 *.apk
 !releases/Luma-1.0.apk
+!releases/Luma-1.1.apk
 .env*
 *.log
 *.avd/

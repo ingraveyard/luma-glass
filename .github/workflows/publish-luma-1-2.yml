@@ -1,0 +1,38 @@
+name: Publish verified Luma Glass 1.2
+on:
+  push:
+    branches: [publish-luma-1-2-3f0152f]
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'ingraveyard/luma-glass' && github.event.created
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Verify signed build and prepare release notes
+        run: |
+          set -eu
+          base=https://raw.githubusercontent.com/ingraveyard/luma-glass/3f0152f30b97f52cece513c729279b6cb8114314
+          for f in releases/Luma-1.2.apk releases/SHA256SUMS docs/Luma-1.2.png; do
+            curl -fsSL --retry 3 "$base/$f" -O
+          done
+          echo '272ce8a9eaebd0d6eacef068f7eed48f799ac3b03517ee251742f5536a329608  Luma-1.2.apk' | cmp - SHA256SUMS
+          sha256sum -c SHA256SUMS
+          cat > notes.md <<'EOF'
+          ## v1.2 · Маскот Luma
+          
+          Портрет Luma появился справа от названия выбранного приложения. Он не занимает плитку и не перехватывает фокус пульта. В меню с шестерёнкой выберите **Скрыть маскота Luma** или **Показать маскота Luma**. Выбор сохраняется после перезапуска.
+          
+          Установите **Luma-1.2.apk** поверх версии 1.1 без удаления. Пакет и подпись сохранены. Android TV 8+, размер APK 86 767 байт.
+          
+          Обновление проверено на эмуляторе обычного Android 17. На физическом телевизоре и в эмуляторе Android TV не проверялось. Поведение HOME не менялось.
+          
+          SHA-256 `272ce8a9eaebd0d6eacef068f7eed48f799ac3b03517ee251742f5536a329608`
+
+          ![Luma Glass 1.2](https://raw.githubusercontent.com/ingraveyard/luma-glass/3f0152f30b97f52cece513c729279b6cb8114314/docs/Luma-1.2.png)
+          EOF
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create v1.2 Luma-1.2.apk SHA256SUMS Luma-1.2.png --repo ingraveyard/luma-glass --target 3f0152f30b97f52cece513c729279b6cb8114314 --title 'Luma Glass 1.2' --notes-file notes.md

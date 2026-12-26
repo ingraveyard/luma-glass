@@ -1,5 +1,7 @@
 # Luma Glass
 
+**Lightweight Android TV launcher** · A glass-inspired home screen with D-pad navigation, favorites, and a clean app grid. Offline, ad-free, Android TV 8.0+. Home-screen replacement depends on device firmware.
+
 ![Version](https://img.shields.io/badge/version-1.1-7957db) ![Minimum SDK](https://img.shields.io/badge/min%20SDK-26-24649e) ![APK](https://img.shields.io/badge/APK-24.7%20KiB-126b72)
 
 Лёгкий главный экран для Android TV. Выберите приложение стрелками, нажмите **OK** для запуска или удерживайте **OK**, чтобы добавить его в избранное. Светлая плитка показывает, куда переместился фокус.

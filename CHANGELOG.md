@@ -1,5 +1,11 @@
 # История выпусков
 
+## Luma Glass 1.2.1
+
+**RU** · Шестерёнка → Ссылки Luma. Откройте [GitHub](https://github.com/ingraveyard) или [Boosty](https://boosty.to/ingraveyard) во внешнем браузере. QR ведёт на [закрытый профиль TikTok](https://www.tiktok.com/@luma.by.ingraveyard). Доступ к публикациям зависит от настроек профиля. Кнопка «Назад» закрывает окно. На ТВ без браузера введите адрес на телефоне.
+
+**EN** · Select the gear icon, then “Ссылки Luma”. Choose GitHub or Boosty to open the external browser. Scan the QR code for the private TikTok profile. Viewing posts may require approval. Press Back to close. Tested on an Android emulator. Physical TV and remote untested.
+
 ## v1.2 · Маскот Luma
 
 Портрет Luma появился справа от названия выбранного приложения. Он не занимает плитку и не перехватывает фокус пульта. В меню с шестерёнкой выберите **Скрыть маскота Luma** или **Показать маскота Luma**. Выбор сохраняется после перезапуска.

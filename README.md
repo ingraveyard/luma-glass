@@ -1,12 +1,20 @@
 # Luma Glass
 
+## Ссылки Luma / Luma links · 1.2.1
+
+**RU** · Шестерёнка → Ссылки Luma. Откройте [GitHub](https://github.com/ingraveyard) или [Boosty](https://boosty.to/ingraveyard) во внешнем браузере. QR ведёт на [закрытый профиль TikTok](https://www.tiktok.com/@luma.by.ingraveyard). Доступ к публикациям зависит от настроек профиля. Кнопка «Назад» закрывает окно. На ТВ без браузера введите адрес на телефоне.
+
+**EN** · Select the gear icon, then “Ссылки Luma”. Choose GitHub or Boosty to open the external browser. Scan the QR code for the private TikTok profile. Viewing posts may require approval. Press Back to close. Tested on an Android emulator. Physical TV and remote untested.
+
+![Ссылки / Links](docs/links.png)
+
 **Lightweight Android TV launcher** · A glass-inspired home screen with D-pad navigation, favorites, and a clean app grid. Offline, ad-free, Android TV 8.0+. Home-screen replacement depends on device firmware.
 
-![Version](https://img.shields.io/badge/version-1.2-7957db) ![Minimum SDK](https://img.shields.io/badge/min%20SDK-26-24649e) ![APK](https://img.shields.io/badge/APK-84.7%20KiB-126b72)
+![Version](https://img.shields.io/badge/version-1.2.1-7957db) ![Minimum SDK](https://img.shields.io/badge/min%20SDK-26-24649e) ![APK](https://img.shields.io/badge/APK-88.8%20KiB-126b72)
 
 Лёгкий главный экран для Android TV. Выберите приложение стрелками, нажмите **OK** для запуска или удерживайте **OK**, чтобы добавить его в избранное. Светлая плитка показывает, куда переместился фокус.
 
-**[Скачать APK 1.2](https://github.com/ingraveyard/luma-glass/releases/download/v1.2/Luma-1.2.apk)** · [Контрольная сумма](releases/SHA256SUMS) · [Что вошло в выпуск](CHANGELOG.md)
+**[Скачать APK 1.2.1](https://github.com/ingraveyard/luma-glass/releases/download/v1.2.1/Luma-1.2.1.apk)** · [Контрольная сумма](releases/SHA256SUMS) · [Что вошло в выпуск](CHANGELOG.md)
 
 ![Экран Luma Glass с маскотом Luma, часами и выбранным приложением «Музыка»](docs/Luma-1.2.png)
 
@@ -27,18 +35,18 @@
 
 ## Установка на телевизор
 
-При обновлении с 1.1 откройте APK и выберите «Обновить». Удалять прежнюю версию не нужно.
+При обновлении с 1.2 откройте APK и выберите «Обновить». Удалять прежнюю версию не нужно.
 
 Нужны Android TV 8.0 или новее (API 26+), пульт со стрелками и возможность установки APK. Для Tizen и webOS этот файл не подходит.
 
-1. Откройте [Luma-1.2.apk](releases/Luma-1.2.apk) и нажмите **Download raw file**. Размер файла составляет 86 767 байт.
+1. Откройте [Luma-1.2.1.apk](releases/Luma-1.2.1.apk) и нажмите **Download raw file**. Размер файла составляет 90919 байт.
 2. Скопируйте APK на USB-накопитель и откройте на телевизоре через файловый менеджер. Можно также открыть уже переданный на ТВ файл системным установщиком.
 3. Нажмите **Установить**. Если Android запросит разрешение на установку из этого источника, выдайте его только выбранному менеджеру и отзовите после установки.
 4. Запустите **Luma Glass** из списка приложений. Проверьте навигацию, запуск приложения и возврат в настройки.
 
 ### С iPhone через atvTools
 
-1. Сохраните [Luma-1.2.apk](https://github.com/ingraveyard/luma-glass/releases/download/v1.2/Luma-1.2.apk) в «Файлы». Подключите iPhone и свой ТВ к одной доверенной сети Wi-Fi.
+1. Сохраните [Luma-1.2.1.apk](https://github.com/ingraveyard/luma-glass/releases/download/v1.2.1/Luma-1.2.1.apk) в «Файлы». Подключите iPhone и свой ТВ к одной доверенной сети Wi-Fi.
 2. Если ТВ поддерживает ADB по сети, временно включите соответствующую отладку в параметрах разработчика. Откройте [atvTools](https://apps.apple.com/app/id1661419573), разрешите доступ к локальной сети и выберите свой ТВ. Если нужно, укажите его IP и порт с экрана ТВ.
 3. Подтвердите подключение на телевизоре, только если запрос пришёл от вашего iPhone. Если прошивка требует сопряжения, следуйте подсказкам обоих устройств. При отсутствии совместимого режима используйте обычный установщик.
 4. В atvTools выберите установку APK и укажите сохранённый файл. После установки проверьте запуск Luma Glass и выключите отладку на ТВ.
@@ -53,17 +61,17 @@
 
 Для возврата выберите прежний лаунчер в том же меню. После этого Luma Glass можно удалить через системный список приложений.
 
-## Проверка выпуска
+## Проверка выпуска 1.2 (архив)
 
 Пакет `tv.luma.glass` · versionCode 3 · target SDK 37 · RSA 3072 · APK Signature Scheme v2 и v3.
 
-SHA-256 файла `Luma-1.2.apk`
+SHA-256 файла `Luma-1.2.1.apk`
 
 ```text
-272ce8a9eaebd0d6eacef068f7eed48f799ac3b03517ee251742f5536a329608
+73446ebf04b37ffd9e33bd0902c0bef302c29ac4f9a784d762a7369e640977de
 ```
 
-В PowerShell выполните `Get-FileHash releases/Luma-1.2.apk -Algorithm SHA256` и сравните результат со строкой выше.
+В PowerShell выполните `Get-FileHash releases/Luma-1.2.1.apk -Algorithm SHA256` и сравните результат со строкой выше.
 
 | Проверка | Результат |
 | --- | --- |

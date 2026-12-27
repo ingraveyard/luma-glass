@@ -83,11 +83,50 @@ public class Home extends Activity {
         catch(RuntimeException e){note("Этот раздел недоступен на устройстве");}
     }
     void note(String s){Toast.makeText(this,s,Toast.LENGTH_SHORT).show();}
+
+    void links(){
+        android.widget.LinearLayout box=new android.widget.LinearLayout(this);
+        box.setOrientation(1);
+        box.setGravity(Gravity.CENTER_HORIZONTAL);
+        box.setBackgroundColor(0xff211638);
+        int pad=getResources().getDisplayMetrics().heightPixels/50;
+        box.setPadding(pad,pad,pad,pad);
+        android.widget.ImageView qr=new android.widget.ImageView(this);
+        qr.setImageResource(getResources().getIdentifier("profile","drawable",getPackageName()));
+        qr.setContentDescription("TikTok @luma.by.ingraveyard");
+        int size=getResources().getDisplayMetrics().heightPixels/3;
+        box.addView(qr,size,size);
+        android.widget.TextView caption=new android.widget.TextView(this);
+        caption.setText("TikTok · закрытый профиль");
+        caption.setTextColor(Color.WHITE);
+        caption.setGravity(Gravity.CENTER);
+        caption.setTextSize(18);
+        caption.setPadding(0,pad/2,0,pad/2);
+        box.addView(caption,-1,-2);
+        AlertDialog dialog=new AlertDialog.Builder(this).setView(box).create();
+        for(String url:new String[]{"https://github.com/ingraveyard","https://boosty.to/ingraveyard"}){
+            android.widget.Button button=new android.widget.Button(this);
+            button.setText(url.substring(8));
+            button.setAllCaps(false);
+            button.setTextSize(18);
+            button.setTextColor(Color.WHITE);
+            button.setBackgroundTintList(new android.content.res.ColorStateList(
+                new int[][]{{android.R.attr.state_focused},{}},new int[]{0xff7840d4,0xff473567}));
+            button.setOnClickListener(v->{
+                try {startActivity(new Intent(Intent.ACTION_VIEW,android.net.Uri.parse(url)));}
+                catch(RuntimeException ex){android.widget.Toast.makeText(this,"Нет браузера · "+url,1).show();}
+            });
+            box.addView(button,-1,-2);
+        }
+        dialog.show();
+        box.getChildAt(2).requestFocus();
+    }
     void options(){
         boolean shown=mascot.getVisibility()==View.VISIBLE;
         new AlertDialog.Builder(this).setTitle("Настройки Luma Glass")
           .setItems(new String[]{"Настройки устройства","Главный экран Android","Как изменить избранное",
-                shown?"Скрыть маскота Luma":"Показать маскота Luma"},(d,i)->{
+                shown?"Скрыть маскота Luma":"Показать маскота Luma","Ссылки Luma"},(d,i)->{
+              if(i==4){links();return;}
               if(i==3){
                   prefs.edit().putBoolean(SHOW_MASCOT,!shown).apply();
                   showMascot(!shown);

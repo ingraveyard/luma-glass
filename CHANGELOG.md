@@ -1,10 +1,16 @@
 # История выпусков
 
+## Luma Glass 1.2.2
+
+**RU** · Уменьшен QR в разделе «Ссылки Luma», обновлён текст TikTok. Владелец подтвердил работу предыдущей сборки 1.2.1 на реальном телевизоре. Обновление с 1.2.1, меню и QR проверены в эмуляторе Android 17. Логика HOME, навигация и избранное не изменены.
+
+**EN** · Smaller QR code in Luma links and updated TikTok caption. The owner confirmed that 1.2.1 worked on a real TV. Upgrade from 1.2.1, links dialog and exact QR URL verified on an Android 17 emulator. HOME handling, navigation and favorites remain unchanged.
+
 ## Luma Glass 1.2.1
 
-**RU** · Шестерёнка → Ссылки Luma. Откройте [GitHub](https://github.com/ingraveyard) или [Boosty](https://boosty.to/ingraveyard) во внешнем браузере. QR ведёт на [закрытый профиль TikTok](https://www.tiktok.com/@luma.by.ingraveyard). Доступ к публикациям зависит от настроек профиля. Кнопка «Назад» закрывает окно. На ТВ без браузера введите адрес на телефоне.
+**RU** · Шестерёнка → Ссылки Luma. Откройте [GitHub](https://github.com/ingraveyard) или [Boosty](https://boosty.to/ingraveyard) во внешнем браузере. QR ведёт на [профиль TikTok](https://www.tiktok.com/@luma.by.ingraveyard). Кнопка «Назад» закрывает окно. На ТВ без браузера введите адрес на телефоне.
 
-**EN** · Select the gear icon, then “Ссылки Luma”. Choose GitHub or Boosty to open the external browser. Scan the QR code for the private TikTok profile. Viewing posts may require approval. Press Back to close. Tested on an Android emulator. Physical TV and remote untested.
+**EN** · Select the gear icon, then “Ссылки Luma”. Choose GitHub or Boosty to open the external browser. Scan the QR code for the TikTok profile. Press Back to close. Tested on an Android emulator. The owner later confirmed that 1.2.1 worked on a real TV.
 
 ## v1.2 · Маскот Luma
 

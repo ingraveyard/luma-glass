@@ -1,20 +1,20 @@
 # Luma Glass
 
-## Ссылки Luma / Luma links · 1.2.1
+## Ссылки Luma / Luma links · 1.2.2
 
-**RU** · Шестерёнка → Ссылки Luma. Откройте [GitHub](https://github.com/ingraveyard) или [Boosty](https://boosty.to/ingraveyard) во внешнем браузере. QR ведёт на [закрытый профиль TikTok](https://www.tiktok.com/@luma.by.ingraveyard). Доступ к публикациям зависит от настроек профиля. Кнопка «Назад» закрывает окно. На ТВ без браузера введите адрес на телефоне.
+**RU** · Шестерёнка → Ссылки Luma. Откройте [GitHub](https://github.com/ingraveyard) или [Boosty](https://boosty.to/ingraveyard) во внешнем браузере. QR ведёт на [профиль TikTok](https://www.tiktok.com/@luma.by.ingraveyard). Кнопка «Назад» закрывает окно. На ТВ без браузера введите адрес на телефоне.
 
-**EN** · Select the gear icon, then “Ссылки Luma”. Choose GitHub or Boosty to open the external browser. Scan the QR code for the private TikTok profile. Viewing posts may require approval. Press Back to close. Tested on an Android emulator. Physical TV and remote untested.
+**EN** · Select the gear icon, then “Ссылки Luma”. Choose GitHub or Boosty to open the external browser. Scan the QR code for the TikTok profile. Press Back to close. Version 1.2.1 was tested on a real TV by the owner; the 1.2.2 update, links dialog and QR decoding were verified separately on an Android 17 emulator.
 
 ![Ссылки / Links](docs/links.png)
 
 **Lightweight Android TV launcher** · A glass-inspired home screen with D-pad navigation, favorites, and a clean app grid. Offline, ad-free, Android TV 8.0+. Home-screen replacement depends on device firmware.
 
-![Version](https://img.shields.io/badge/version-1.2.1-7957db) ![Minimum SDK](https://img.shields.io/badge/min%20SDK-26-24649e) ![APK](https://img.shields.io/badge/APK-88.8%20KiB-126b72)
+![Version](https://img.shields.io/badge/version-1.2.2-7957db) ![Minimum SDK](https://img.shields.io/badge/min%20SDK-26-24649e) ![APK](https://img.shields.io/badge/APK-88.8%20KiB-126b72)
 
 Лёгкий главный экран для Android TV. Выберите приложение стрелками, нажмите **OK** для запуска или удерживайте **OK**, чтобы добавить его в избранное. Светлая плитка показывает, куда переместился фокус.
 
-**[Скачать APK 1.2.1](https://github.com/ingraveyard/luma-glass/releases/download/v1.2.1/Luma-1.2.1.apk)** · [Контрольная сумма](releases/SHA256SUMS) · [Что вошло в выпуск](CHANGELOG.md)
+**[Скачать APK 1.2.2](https://github.com/ingraveyard/luma-glass/releases/download/v1.2.2/Luma-1.2.2.apk)** · [Контрольная сумма](releases/SHA256SUMS) · [Что вошло в выпуск](CHANGELOG.md)
 
 ![Экран Luma Glass с маскотом Luma, часами и выбранным приложением «Музыка»](docs/Luma-1.2.png)
 
@@ -35,18 +35,18 @@
 
 ## Установка на телевизор
 
-При обновлении с 1.2 откройте APK и выберите «Обновить». Удалять прежнюю версию не нужно.
+При обновлении с 1.2.1 откройте APK и выберите «Обновить». Удалять прежнюю версию не нужно.
 
 Нужны Android TV 8.0 или новее (API 26+), пульт со стрелками и возможность установки APK. Для Tizen и webOS этот файл не подходит.
 
-1. Откройте [Luma-1.2.1.apk](releases/Luma-1.2.1.apk) и нажмите **Download raw file**. Размер файла составляет 90919 байт.
+1. Откройте [Luma-1.2.2.apk](releases/Luma-1.2.2.apk) и нажмите **Download raw file**. Размер файла составляет 90 919 байт.
 2. Скопируйте APK на USB-накопитель и откройте на телевизоре через файловый менеджер. Можно также открыть уже переданный на ТВ файл системным установщиком.
 3. Нажмите **Установить**. Если Android запросит разрешение на установку из этого источника, выдайте его только выбранному менеджеру и отзовите после установки.
 4. Запустите **Luma Glass** из списка приложений. Проверьте навигацию, запуск приложения и возврат в настройки.
 
 ### С iPhone через atvTools
 
-1. Сохраните [Luma-1.2.1.apk](https://github.com/ingraveyard/luma-glass/releases/download/v1.2.1/Luma-1.2.1.apk) в «Файлы». Подключите iPhone и свой ТВ к одной доверенной сети Wi-Fi.
+1. Сохраните [Luma-1.2.2.apk](https://github.com/ingraveyard/luma-glass/releases/download/v1.2.2/Luma-1.2.2.apk) в «Файлы». Подключите iPhone и свой ТВ к одной доверенной сети Wi-Fi.
 2. Если ТВ поддерживает ADB по сети, временно включите соответствующую отладку в параметрах разработчика. Откройте [atvTools](https://apps.apple.com/app/id1661419573), разрешите доступ к локальной сети и выберите свой ТВ. Если нужно, укажите его IP и порт с экрана ТВ.
 3. Подтвердите подключение на телевизоре, только если запрос пришёл от вашего iPhone. Если прошивка требует сопряжения, следуйте подсказкам обоих устройств. При отсутствии совместимого режима используйте обычный установщик.
 4. В atvTools выберите установку APK и укажите сохранённый файл. После установки проверьте запуск Luma Glass и выключите отладку на ТВ.
@@ -61,26 +61,26 @@
 
 Для возврата выберите прежний лаунчер в том же меню. После этого Luma Glass можно удалить через системный список приложений.
 
-## Проверка выпуска 1.2 (архив)
+## Проверка выпуска
 
-Пакет `tv.luma.glass` · versionCode 3 · target SDK 37 · RSA 3072 · APK Signature Scheme v2 и v3.
+Пакет `tv.luma.glass` · versionCode 5 · target SDK 37 · RSA 3072 · APK Signature Scheme v2 и v3.
 
-SHA-256 файла `Luma-1.2.1.apk`
+SHA-256 файла `Luma-1.2.2.apk`
 
 ```text
-73446ebf04b37ffd9e33bd0902c0bef302c29ac4f9a784d762a7369e640977de
+aa8f493d4561d7761943b9d63974c2113e891d8a7f6ffe74b5b197c405076908
 ```
 
-В PowerShell выполните `Get-FileHash releases/Luma-1.2.1.apk -Algorithm SHA256` и сравните результат со строкой выше.
+В PowerShell выполните `Get-FileHash releases/Luma-1.2.2.apk -Algorithm SHA256` и сравните результат со строкой выше.
 
 | Проверка | Результат |
 | --- | --- |
 | Сборка, манифест и подпись | Проверены Gradle, aapt2 и apksigner |
-| Эмулятор обычного Android 17 | Установка через adb, переход вправо, OK, запуск тестового приложения «Музыка», возврат и настройки прошли |
+| Эмулятор Android 17 | Обновление 1.2.1 → 1.2.2 через adb, запуск, меню ссылок, возврат, меньший QR (201 × 201 на 1280 × 720) и декодирование точного URL прошли. |
 | Избранное | «Галерея» сохранилась после установки 1.2 поверх версии 1.1 |
 | Маскот | Скрытие и возврат с пульта, сохранение выбора после перезапуска |
 | Точка входа | Запуск по имени пакета с LEANBACK_LAUNCHER |
-| Пока без проверки | Эмулятор Android TV, atvTools на iPhone, TCL, настоящий телевизор и пульт, установка с USB, назначение HOME по умолчанию и скорость на слабом оборудовании |
+| Реальный ТВ | Владелец подтвердил работу предыдущей сборки 1.2.1 на реальном телевизоре. Новый диалог 1.2.2 проверен на эмуляторе (обновление 1.2.1 → 1.2.2, меню и декодирование QR); назначение HOME зависит от прошивки. |
 
 ## Сборка из исходников
 

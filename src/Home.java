@@ -94,10 +94,10 @@ public class Home extends Activity {
         android.widget.ImageView qr=new android.widget.ImageView(this);
         qr.setImageResource(getResources().getIdentifier("profile","drawable",getPackageName()));
         qr.setContentDescription("TikTok @luma.by.ingraveyard");
-        int size=getResources().getDisplayMetrics().heightPixels/3;
+        int size=getResources().getDisplayMetrics().heightPixels*28/100;
         box.addView(qr,size,size);
         android.widget.TextView caption=new android.widget.TextView(this);
-        caption.setText("TikTok · закрытый профиль");
+        caption.setText("TikTok · @luma.by.ingraveyard");
         caption.setTextColor(Color.WHITE);
         caption.setGravity(Gravity.CENTER);
         caption.setTextSize(18);
